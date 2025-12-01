@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh_TW">
+<head>
+<link rel="stylesheet" type="text/css" href="base.css" />
+<link rel="stylesheet" type="text/css" href="content.css" />
+<link rel="stylesheet" type="text/css" href="nav.css" />
+<meta http-equiv="content-type" content="text/html;  charset=utf-8" />
+<title>認識ABC </title>
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+<meta name="author" content="739" />
+<link rel="license" type="text/html" href="http://creativecommons.org/licenses/by-sa/4.0/" />
+<meta name="generator" content="eXeLearning 2.9 Portable - exelearning.net" />
+<meta name="description" content="ABC" />
+<!--[if lt IE 9]><script type="text/javascript" src="exe_html5.js"></script><![endif]-->
+<script type="text/javascript" src="exe_jquery.js"></script>
+<script type="text/javascript" src="common_i18n.js"></script>
+<script type="text/javascript" src="common.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://cdn.jsdelivr.net/npm/chiron-go-round-tc-webfont@1.0.6/css/vf.min.css" rel="stylesheet">
+<style>
+body, h1, h2, h3, h4, h5, h6, p, a, li, span, div, input, select, button, textarea, label {
+    font-family: "Chiron GoRound TC", sans-serif !important;
+}
+</style>
+</head>
+<body class="exe-web-site" id="exe-node-0"><script type="text/javascript">document.body.className+=" js"</script>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div id="content">
+<p id="skipNav"><a href="#main" class="sr-av">跳過導覽</a></p>
+<header id="header" ><div id="headerContent">認識ABC</div></header>
+<nav id="siteNav">
+<ul>
+   <li id="active"><a href="index.html" class="active daddy main-node">認識ABC</a></li>
+   <li><a href="_.html" class="daddy">第一單元 英文字母認識</a>
+   <ul class="other-section">
+      <li><a href="__.html" class="no-ch">認識字母</a></li>
+      <li><a href="__0.html" class="no-ch">英文字母遊戲</a></li>
+      <li><a href="__1.html" class="no-ch">字母小測驗</a></li>
+   </ul>
+   </li>
+   <li><a href="_0.html" class="daddy">第二單元 基礎單字學習</a>
+   <ul class="other-section">
+      <li><a href="__2.html" class="no-ch">認識基礎單字</a></li>
+   </ul>
+   </li>
+</ul>
+</nav>
+<div id='topPagination'>
+<nav class="pagination noprt">
+<a href="_.html" class="next"><span>下一頁<span> &raquo;</span></span></a>
+</nav>
+</div>
+<div id="main-wrapper">
+<section id="main">
+<header id="nodeDecoration"><h1 id="nodeTitle">認識ABC</h1></header>
+<article class="iDevice_wrapper activityIdevice em_iDevice em_iDevice_activity" id="id14">
+<div class="iDevice emphasis1" >
+<header class="iDevice_header"><h1 class="iDeviceTitle">日曆</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
+<div id="ta14_131_2" class="block iDevice_content">
+<p></p>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #EDE7FB; /* 淡紫色 */
+        display: flex;
+        justify-content: center;
+        padding-top: 40px;
+    }
+
+    .calendar {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        width: 320px;
+    }
+
+    .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .calendar-header h2 {
+        margin: 0;
+    }
+
+    .btn {
+        cursor: pointer;
+        padding: 8px 12px;
+        background: #8F72FF; /* 紫色主按鈕 */
+        color: white;
+        border-radius: 8px;
+        border: none;
+        font-size: 14px;
+    }
+
+    .btn:hover {
+        background: #6F4BFF; /* 紫色 hover */
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        padding: 5px 0;
+        font-weight: bold;
+        color: #555;
+    }
+
+    td {
+        text-align: center;
+        padding: 10px 0;
+        cursor: pointer;
+        border-radius: 8px;
+    }
+
+    td:hover {
+        background: #e3f2fd;
+    }
+
+    .today {
+        background: #ffeb3b;
+    }
+
+    /* ⭐ 週末：紅色字（新增） */
+    .weekend {
+        color: red;
+        font-weight: bold;
+    }
+</style>
+<div class="calendar">
+<div class="calendar-header"><button class="btn" id="prev">← </button>
+<h2 id="monthYear"></h2>
+<button class="btn" id="next"> →</button></div>
+<table>
+<thead>
+<tr>
+<th class="weekend">日</th>
+<th>一</th>
+<th>二</th>
+<th>三</th>
+<th>四</th>
+<th>五</th>
+<th class="weekend">六</th>
+</tr>
+</thead>
+<tbody id="calendarBody"></tbody>
+</table>
+</div>
+<p>
+<script>
+    const monthYear = document.getElementById("monthYear");
+    const calendarBody = document.getElementById("calendarBody");
+
+    let current = new Date();
+
+    function renderCalendar() {
+        const year = current.getFullYear();
+        const month = current.getMonth();
+
+        monthYear.textContent = `${year} 年 ${month + 1} 月`;
+        calendarBody.innerHTML = "";
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const lastDate = new Date(year, month + 1, 0).getDate();
+
+        let row = document.createElement("tr");
+
+        // 前面空白
+        for (let i = 0; i < firstDay; i++) {
+            row.appendChild(document.createElement("td"));
+        }
+
+        // 日期
+        for (let day = 1; day <= lastDate; day++) {
+            if (row.children.length === 7) {
+                calendarBody.appendChild(row);
+                row = document.createElement("tr");
+            }
+
+            const cell = document.createElement("td");
+            cell.textContent = day;
+
+            // 判斷星期幾（0：日、6：六）
+            const weekDay = new Date(year, month, day).getDay();
+            if (weekDay === 0 || weekDay === 6) {
+                cell.classList.add("weekend");
+            }
+
+            // 今天標記
+            const today = new Date();
+            if (
+                day === today.getDate() &&
+                month === today.getMonth() &&
+                year === today.getFullYear()
+            ) {
+                cell.classList.add("today");
+            }
+
+            row.appendChild(cell);
+        }
+
+        // 最後一列補滿
+        while (row.children.length < 7) {
+            row.appendChild(document.createElement("td"));
+        }
+
+        calendarBody.appendChild(row);
+    }
+
+    document.getElementById("prev").onclick = () => {
+        current.setMonth(current.getMonth() - 1);
+        renderCalendar();
+    };
+
+    document.getElementById("next").onclick = () => {
+        current.setMonth(current.getMonth() + 1);
+        renderCalendar();
+    };
+
+    renderCalendar();
+</script>
+</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+<div id="packageLicense" class="cc cc-by-sa">
+<p><span>授權條款為</span> <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC 授權 -- 相同方式分享條款 4.0 版</a></p>
+</div>
+</section>
+</div>
+<div id='bottomPagination'>
+<nav class="pagination noprt">
+<a href="_.html" class="next"><span>下一頁<span> &raquo;</span></span></a>
+</nav>
+</div>
+</div>
+<p id="made-with-eXe"><a href="https://exelearning.net/" target="_blank" rel="noopener"><span>使用 eXeLearning 製作<span> (新視窗)</span></span></a></p><script type="text/javascript" src="_intef_js.js"></script></body></html>
+<script>
+// Full-window canvas background with gradient + small parallelogram pattern
+;(function(){
+    const canvas = document.getElementById('bgCanvas');
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas(){
+        // make canvas cover entire document (width = viewport width, height = document height)
+        const w = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+        const h = Math.max(document.documentElement.scrollHeight, document.documentElement.clientHeight, window.innerHeight);
+        if(canvas.width !== w || canvas.height !== h){
+            canvas.width = w;
+            canvas.height = h;
+            // also set CSS size so the canvas element occupies the full document area (important for absolute positioning)
+            canvas.style.width = w + 'px';
+            canvas.style.height = h + 'px';
+        }
+        draw();
+    }
+
+    function createPattern(){
+        const pCanvas = document.createElement('canvas');
+        const p = pCanvas.getContext('2d');
+        const size = 12; // pattern repeat size
+        pCanvas.width = size;
+        pCanvas.height = size;
+        // draw a small parallelogram-like stripe
+        p.fillStyle = 'rgba(75,48,130,0.06)';
+        p.beginPath();
+        p.moveTo(0, size*0.25);
+        p.lineTo(size*0.6, 0);
+        p.lineTo(size, size*0.75);
+        p.lineTo(size*0.4, size);
+        p.closePath();
+        p.fill();
+        return ctx.createPattern(pCanvas, 'repeat');
+    }
+
+    let pattern = null;
+
+    function draw(){
+        const w = canvas.width, h = canvas.height;
+        // gradient background
+        const grad = ctx.createLinearGradient(0,h,0,0);
+        grad.addColorStop(0, '#D6C2FF');
+        grad.addColorStop(0.35, '#EDE7FB');
+        grad.addColorStop(0.65, '#E0D0FF');
+        grad.addColorStop(1, '#D6C2FF');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0,0,w,h);
+
+        // pattern overlay
+        if(!pattern) pattern = createPattern();
+        ctx.fillStyle = pattern;
+        ctx.fillRect(0,0,w,h);
+    }
+
+    // style canvas to be absolute behind content so it scrolls with the document
+    canvas.style.position = 'absolute';
+    canvas.style.left = '0';
+    canvas.style.top = '0';
+    canvas.style.zIndex = '-1';
+    canvas.style.pointerEvents = 'none';
+
+    // initial draw and event handlers
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('scroll', function(){
+        // canvas covers document; no need to redraw on scroll for size, but redraw if you want parallax
+    });
+    // observe DOM changes that might change document height
+    const ro = new MutationObserver(resizeCanvas);
+    ro.observe(document.body, {childList:true,subtree:true,attributes:true});
+})();
+</script>
